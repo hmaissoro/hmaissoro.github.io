@@ -243,9 +243,6 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
-  - _pages/blog.md # for Now
-  - _pages/projects.md # for Now
-  - _pages/repositories.md # for Now
   - purgecss.config.js
   - README.md
   - readme_preview/
