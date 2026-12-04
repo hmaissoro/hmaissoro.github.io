@@ -1,0 +1,71 @@
+# Interface text of the home page (_layouts/home.liquid), one block per language.
+# The page's `lang` front matter (en or fr) picks the block.
+en:
+  nav:
+    interests: Interests
+    publications: Publications
+    talks: Talks
+    software: Software
+    news: News
+    cv: CV
+  headings:
+    interests: Interests
+    publications: Publications
+    talks: Talks and posters
+    software: Software
+    news: News
+  switch_label: Français
+  switch_title: Version française
+  portrait_alt: Portrait of
+  cv_link: CV
+  picture_aria: Simulated daily solar production curves, rough around midday
+  picture_title: What this picture shows.
+  legend:
+    curves: Simulated daily solar production, one curve per day
+    blue: One curve followed closely
+    points: "What we actually observe: noisy points"
+    mean: Mean curve, to be estimated
+    zone: Around midday, passing clouds make curves rough
+  badges:
+    invited: invited
+    poster: poster
+  links:
+    slides: Slides
+    poster: Poster
+    supplement: Supplement
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+
+fr:
+  nav:
+    interests: Intérêts
+    publications: Publications
+    talks: Interventions
+    software: Logiciels
+    news: Actualités
+    cv: CV
+  headings:
+    interests: Centres d'intérêt
+    publications: Publications
+    talks: Interventions et posters
+    software: Logiciels
+    news: Actualités
+  switch_label: English
+  switch_title: English version
+  portrait_alt: Portrait de
+  cv_link: CV (en anglais)
+  picture_aria: Courbes simulées de production solaire journalière, irrégulières vers midi
+  picture_title: Ce que montre ce graphique.
+  legend:
+    curves: Production solaire journalière simulée, une courbe par jour
+    blue: Une courbe suivie en détail
+    points: "Ce que l'on observe réellement : des points bruités"
+    mean: Courbe moyenne, à estimer
+    zone: Vers midi, le passage des nuages rend les courbes irrégulières
+  badges:
+    invited: invité
+    poster: poster
+  links:
+    slides: Slides
+    poster: Poster
+    supplement: Supplément
+  months: [janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
