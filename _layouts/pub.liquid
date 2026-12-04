@@ -1,0 +1,22 @@
+---
+---
+{%- comment -%}
+  One publication, rendered by jekyll-scholar on the home page (_layouts/home.liquid).
+  Only entries with selected={true} in _bibliography/papers.bib are shown there.
+{%- endcomment -%}
+<div class="pt">{{ entry.title }}</div>
+<div class="pa">
+  {%- for author in entry.author_array -%}
+    {%- capture name -%}{{ author.first | slice: 0 }}. {{ author.last }}{%- endcapture -%}
+    {%- if site.scholar.last_name contains author.last -%}<u>{{ name }}</u>{%- else -%}{{ name }}{%- endif -%}
+    {%- unless forloop.last %}, {% endunless -%}
+  {%- endfor -%}
+</div>
+<div class="pv"><i>{{ entry.journal }}</i>, {{ entry.year }}</div>
+<div class="tags">
+  {%- if entry.html %}<a href="{{ entry.html }}">DOI</a>{% endif -%}
+  {%- if entry.pdf %} <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>{% endif -%}
+  {%- if entry.supp %} <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}">Supplement</a>{% endif -%}
+  {%- if entry.slides %} <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}">Slides</a>{% endif -%}
+  {%- if entry.poster %} <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}">Poster</a>{% endif -%}
+</div>

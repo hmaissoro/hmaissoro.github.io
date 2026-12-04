@@ -1,0 +1,38 @@
+---
+---
+{%- comment -%}
+  One talk or poster, rendered by jekyll-scholar on the home page (_layouts/home.liquid).
+  Add invited={true} to an entry to show the "invited" badge.
+  The date is read from the free-text `year` field, e.g. "19-20 March, 2026" -> "Mar 2026".
+  Entries are listed in file order: keep _bibliography/presentations.bib sorted, newest first.
+{%- endcomment -%}
+{%- assign months = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," -%}
+{%- assign yr = entry.year | split: ", " | last | strip -%}
+{%- assign mon = "" -%}
+{%- for m in months -%}
+  {%- if entry.year contains m -%}{%- assign mon = m | slice: 0, 3 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign is_poster = false -%}
+{%- if entry.poster and entry.slides == nil -%}{%- assign is_poster = true -%}{%- endif -%}
+{%- if entry.poster and entry.slides == entry.poster -%}{%- assign is_poster = true -%}{%- endif -%}
+<div class="talk">
+  <div class="td">{{ mon }} {{ yr }}</div>
+  <div>
+    <div class="tt">
+      {{ entry.title }}
+      {%- if entry.invited %}<span class="badge">invited</span>{% endif -%}
+      {%- if is_poster %}<span class="badge">poster</span>{% endif -%}
+    </div>
+    <div class="tv">
+      {%- if entry.html -%}<a href="{{ entry.html }}">{{ entry.journal }}</a>{%- else -%}{{ entry.journal }}{%- endif -%}
+    </div>
+  </div>
+  <div class="tl">
+    {%- if entry.slides and is_poster == false -%}
+      <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}">Slides</a>
+    {%- endif -%}
+    {%- if entry.poster %}
+      <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}">Poster</a>
+    {%- endif -%}
+  </div>
+</div>

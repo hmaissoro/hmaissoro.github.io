@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper, *Adaptive Estimation for Weakly Dependent Functional Times Series*, has been published in the **Journal of Time Series Analysis** (June 2025). 
+Our paper, *Adaptive Estimation for Weakly Dependent Functional Time Series*, has been published in the **Journal of Time Series Analysis** (June 2025). 
