@@ -148,9 +148,21 @@ nav a:not(.me):hover {
   margin-top: 14px;
 }
 .role {
-  font-size: 19px;
+  font-size: 17px;
   color: var(--mute);
   margin: 14px 0 22px;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .role {
+    white-space: normal;
+  }
+  .role span {
+    display: block;
+  }
+  .role .sep {
+    display: none;
+  }
 }
 .bio p {
   margin: 0 0 14px;
