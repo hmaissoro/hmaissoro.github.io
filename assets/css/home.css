@@ -104,6 +104,10 @@ nav .me {
   color: var(--ink);
   margin-right: auto;
 }
+nav .nl {
+  display: flex;
+  gap: 6px 22px;
+}
 nav a:not(.me) {
   color: var(--mute);
   font-size: 15px;
@@ -409,8 +413,22 @@ footer .wrap {
   }
 }
 @media (max-width: 600px) {
+  html {
+    scroll-padding-top: 100px;
+  }
   .hero {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* short justified lines leave wide gaps: align left on phones */
+  .bio p:not(.role),
+  .cap p,
+  .thesis {
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+  .fig {
+    height: 220px;
   }
   .pic {
     display: grid;
@@ -425,11 +443,28 @@ footer .wrap {
   .grid2 {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* name on its own line, links on one row that scrolls sideways */
   nav .wrap {
-    gap: 2px 16px;
+    gap: 0;
+    padding-top: 10px;
+    padding-bottom: 4px;
   }
   nav .me {
     width: 100%;
+  }
+  nav .nl {
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  nav .nl::-webkit-scrollbar {
+    display: none;
+  }
+  nav .nl a {
+    flex: none;
+    padding: 8px 0;
   }
   .talk {
     grid-template-columns: minmax(0, 1fr) auto;
