@@ -73,7 +73,7 @@ h2 {
   margin: 0;
 }
 h1 {
-  font-size: clamp(40px, 6vw, 56px);
+  font-size: clamp(32px, 4.5vw, 44px);
 }
 h2 {
   font-size: 28px;
@@ -116,6 +116,20 @@ nav a:not(.me) {
 nav a:not(.me):hover {
   color: var(--ink);
   text-decoration: none;
+}
+/* language switch: at the far right of the bar, apart from the section links */
+nav .lang {
+  position: absolute;
+  top: 50%;
+  right: max(5vw, 16px);
+  transform: translateY(-50%);
+  font-weight: 500;
+}
+/* where the centred content reaches the switch, keep room for it */
+@media (max-width: 1200px) {
+  nav .wrap {
+    padding-right: calc(max(5vw, 16px) + 100px);
+  }
 }
 
 /* hero */
@@ -430,14 +444,20 @@ footer .wrap {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-/* Below 820px the name and the links no longer fit on one line (the French labels are the longest):
-   name on its own line, links on one row that scrolls sideways */
-@media (max-width: 820px) {
+/* Below 940px the name and the links no longer fit on one line (the French labels are the longest):
+   name on its own line, links on one row that scrolls sideways, language switch at the right of the name */
+@media (max-width: 940px) {
+  nav a.lang {
+    top: 12px;
+    transform: none;
+    padding: 0;
+  }
   html {
     scroll-padding-top: 100px;
   }
   nav .wrap {
     gap: 0;
+    padding-right: max(5vw, 16px);
     padding-top: 10px;
     padding-bottom: 4px;
   }

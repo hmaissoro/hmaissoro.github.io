@@ -52,17 +52,18 @@
           <a href="#software">{{ t.nav.software }}</a>
           <a href="#news">{{ t.nav.news }}</a>
           <a href="{{ cv_url }}">{{ t.nav.cv }}</a>
-          <a
-            class="lang"
-            href="{{ page.alt_permalink | relative_url }}"
-            hreflang="{{ page.alt_lang }}"
-            lang="{{ page.alt_lang }}"
-            title="{{ t.switch_title }}"
-          >
-            {{- t.switch_label -}}
-          </a>
         </div>
       </div>
+      {%- comment -%} Language switch, set apart at the far right of the bar (see nav .lang in home.css). {%- endcomment -%}
+      <a
+        class="lang"
+        href="{{ page.alt_permalink | relative_url }}"
+        hreflang="{{ page.alt_lang }}"
+        lang="{{ page.alt_lang }}"
+        title="{{ t.switch_title }}"
+      >
+        {{- t.switch_label -}}
+      </a>
     </nav>
 
     <header class="wrap hero" id="top">
