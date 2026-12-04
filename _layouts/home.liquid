@@ -237,5 +237,9 @@
     </footer>
 
     <script src="{{ '/assets/js/curves.js' | relative_url }}" defer></script>
+    {%- if site.goatcounter_code %}
+      {%- comment -%} Visit counts with GoatCounter (no cookies). Set goatcounter_code in _config.yml. {%- endcomment -%}
+      <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    {%- endif %}
   </body>
 </html>
