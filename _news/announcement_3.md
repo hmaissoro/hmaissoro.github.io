@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-A journal submission for *Adaptive Prediction for Functional Time Series* is forthcoming, targeting Fall 2026.
+A journal submission for _Adaptive Prediction for Functional Time Series_ is forthcoming, targeting Fall 2026.

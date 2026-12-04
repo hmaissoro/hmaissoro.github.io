@@ -1,53 +1,52 @@
 ---
-layout: about
+layout: home
 title: About
 permalink: /
-subtitle: PhD in Statistics
 
-profile:
-  align: right
-  image: bio-photo-hmaissoro.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>Greater Paris Metropolitan Region</p>
+role: Data Scientist at Quadratic Finance · PhD in Applied Mathematics
+location: Greater Paris area, France
+photo: bio-photo-hmaissoro-round.jpg
+cv_pdf: cv/CV_Hassan_Maissoro.pdf
+news_limit: 3
 
-news: true # includes a list of news items
-latest_posts: false
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+picture_text: >-
+  Many data sets are curves rather than single numbers. Here, each curve is one simulated day of solar
+  electricity production, and consecutive days are related, which makes them a functional time series.
+  The curves are smooth in the morning and evening but rough around midday, when passing clouds make
+  production jump. In practice we only see each curve through a few noisy measurements. My work estimates
+  this local roughness directly from the data and uses it to decide how much to smooth at each point. This
+  gives more accurate estimates of the mean and covariance, and better forecasts of the next day's curve.
+
+interests:
+  - name: Functional data analysis
+    text: Nonparametric estimation for curves and trajectories.
+  - name: Time series and forecasting
+    text: Dependent functional data, adaptive prediction.
+  - name: Statistical learning
+    text: Regularization, model selection, high-dimensional inference.
+  - name: Uncertainty quantification
+    text: Prediction intervals and risk control in machine learning.
+  - name: Applications
+    text: Energy load and production forecasting, finance, sensor data, health and sports.
+  - name: Statistical software
+    text: Efficient, well-tested implementations in R and Python.
+
+thesis: >-
+  My thesis, supervised by <a href="https://ensai.fr/equipe/valentin-patilea/">Valentin Patilea</a> and
+  <a href="https://ensai.fr/equipe/myriam-vimond/">Myriam Vimond</a> at <a href="https://crest.science/">CREST</a>,
+  developed <strong>adaptive estimation and forecasting for weakly dependent functional time series</strong>
+  with irregular sample paths.
+
+software:
+  - name: adaptiveFTS
+    text: Adaptive estimation and prediction for functional time series. A new release is coming soon.
+    url: https://github.com/hmaissoro/adaptiveFTS
+  - name: MAPIE
+    badge: contributor
+    text: Scikit-learn-compatible library for prediction intervals, uncertainty quantification and risk control.
+    url: https://github.com/scikit-learn-contrib/MAPIE
 ---
 
-I hold a Diplome d'Ingenieur en Data Science & Genie Statistique and a PhD in Statistics, both from [CREST-ENSAI](https://ensai.fr/recherche/themes-de-recherche/). During my PhD, I worked at the intersection of nonparametric statistics, functional data analysis, and time series, with applications in energy through a CIFRE convention with DataStorm, a data science consultancy. I also contributed at Capgemini Invent Lab to the open-source Python package [MAPIE](https://github.com/scikit-learn-contrib/MAPIE), a scikit-learn-compatible library for prediction intervals, uncertainty quantification, and risk control in machine learning.
-I currently focus on research and applied work in data science, quantitative research, and applied statistics.
+I am a data scientist at Quadratic Finance. I hold a PhD in applied mathematics and an engineering degree in Data Science & Statistical Engineering, both from [CREST–ENSAI](https://ensai.fr/recherche/themes-de-recherche/). My thesis built mathematical tools for learning from curves observed over time, at the crossroads of nonparametric statistics, functional data analysis and time series, with applications to energy through a CIFRE partnership with [DataStorm](https://www.datastorm.fr/la-these-dhassan-maissoro-sur-les-donnees-fonctionnelles/).
 
----
-
-### Research Interests
-
-My work spans both methodological and applied directions:
-
-- **Functional Data Analysis (FDA)**: nonparametric estimation for curves and trajectories
-- **Time Series & Forecasting**: dependent functional data, adaptive prediction
-- **Statistical Learning**: regularization, model selection, high-dimensional inference
-- **Machine Learning**: supervised/unsupervised methods, neural networks for structured data
-- **Quantitative Finance**: log-return forecasting
-- **Energy & Environment**: load forecasting, anomaly detection in sensor data
-- **Health & Sports Analytics**: longitudinal data, performance modeling
-- **Numerical Statistics**: efficient implementation of statistical algorithms in R and Python
-
----
-
-### PhD in a Nutshell
-
-My thesis, carried out at [CREST](https://crest.science/) and the data science consultancy [DataStorm](https://www.datastorm.fr/la-these-dhassan-maissoro-sur-les-donnees-fonctionnelles/), focused on **adaptive estimation for weakly dependent functional time series** with irregular sample paths, under the supervision of [Valentin Patilea](https://ensai.fr/equipe/valentin-patilea/) and [Myriam Vimond](https://ensai.fr/equipe/myriam-vimond/).
-
-Beyond the technical contributions, the PhD experience sharpened a set of skills directly relevant to industry:
-
-- **Problem solving**: translating ambiguous, open-ended problems into tractable mathematical formulations
-- **Rigorous thinking**: designing and proving theoretical guarantees under realistic assumptions
-- **Data-driven validation**: extensive simulation studies and real-data experiments to stress-test methods
-- **Scientific communication**: writing for top-tier journals and presenting at international conferences
-- **Software development**: building robust, well-tested statistical software in R and Python
-- **Project autonomy**: driving a multi-year research agenda with shifting constraints and deadlines
-- **Collaboration**: working within an academic-industry partnership (CIFRE thesis with DataStorm)
-
+Before that, at Capgemini Invent Lab, I contributed to [MAPIE](https://github.com/scikit-learn-contrib/MAPIE), a scikit-learn-compatible library for prediction intervals, uncertainty quantification and risk control.

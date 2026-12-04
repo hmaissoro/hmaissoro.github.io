@@ -31,10 +31,7 @@
       "startDate": "2025-01-01",
       "endDate": "Present",
       "summary": "Contributor to MAPIE, an open-source scikit-learn-compatible Python library for prediction intervals, uncertainty quantification, and risk control in machine learning, developed in collaboration with Capgemini Invent, Quantmetry, Michelin, and ENS Paris-Saclay.",
-      "highlights": [
-        "Conformal prediction methods for regression and time series.",
-        "Risk control algorithms with distribution-free guarantees."
-      ]
+      "highlights": ["Conformal prediction methods for regression and time series.", "Risk control algorithms with distribution-free guarantees."]
     },
     {
       "name": "DataStorm",
@@ -63,11 +60,7 @@
       "startDate": "2021-04-01",
       "endDate": "2021-09-30",
       "summary": "Anomaly detection in a collection of noisy curves.",
-      "highlights": [
-        "Theoretical study and R implementation of depth functions for data.",
-        "Curve clustering",
-        "Functional linear modeling."
-      ]
+      "highlights": ["Theoretical study and R implementation of depth functions for data.", "Curve clustering", "Functional linear modeling."]
     },
     {
       "name": "Inserm - Délégation Régionale Paris 5",
@@ -77,10 +70,7 @@
       "startDate": "2020-06-01",
       "endDate": "2020-09-01",
       "summary": "Improvement of a Shiny application for medical literature mining.",
-      "highlights": [
-        "Queried PubMed REST API to retrieve articles and extracted keywords using NLP.",
-        "Clustered articles based on keywords."
-      ]
+      "highlights": ["Queried PubMed REST API to retrieve articles and extracted keywords using NLP.", "Clustered articles based on keywords."]
     },
     {
       "name": "Consortium pour la Recherche Économique et Sociale (CRES)",
@@ -90,10 +80,7 @@
       "startDate": "2019-03-01",
       "endDate": "2019-06-01",
       "summary": "Study of income inequality and its evolution in Togo.",
-      "highlights": [
-        "Econometric methods and decomposition of inequality indices.",
-        "Programming in Stata and R."
-      ]
+      "highlights": ["Econometric methods and decomposition of inequality indices.", "Programming in Stata and R."]
     },
     {
       "name": "Institut National de la Statistique du Niger",
@@ -102,10 +89,7 @@
       "startDate": "2018-08-01",
       "endDate": "2018-09-01",
       "summary": "Study of determinants of food insecurity in Niger.",
-      "highlights": [
-        "Survey data cleaning, imputation, reweighting, GLM.",
-        "Programming in Stata and R."
-      ]
+      "highlights": ["Survey data cleaning, imputation, reweighting, GLM.", "Programming in Stata and R."]
     },
     {
       "name": "Institut National de la Statistique du Niger",
@@ -114,10 +98,7 @@
       "startDate": "2017-08-01",
       "endDate": "2017-09-01",
       "summary": "Descriptive analysis of early marriages in Niger.",
-      "highlights": [
-        "Handling survey data, Descriptive Statistics.",
-        "Programming in SPSS, Stata, and R."
-      ]
+      "highlights": ["Handling survey data, Descriptive Statistics.", "Programming in SPSS, Stata, and R."]
     }
   ],
   "education": [
@@ -158,9 +139,7 @@
       "startDate": "2020-09-01",
       "endDate": "2021-09-30",
       "score": "",
-      "courses": [
-        "Parametric statistics, Non-parametric statistics, Process statistics, etc."
-      ]
+      "courses": ["Parametric statistics, Non-parametric statistics, Process statistics, etc."]
     },
     {
       "institution": "École Nationale de la Statistique et de l'Analyse Économique (ENSAE-Dakar)",
@@ -171,9 +150,7 @@
       "startDate": "2015-10-01",
       "endDate": "2019-07-31",
       "score": "",
-      "courses": [
-        "Statistics, Data mining, Econometrics, Micro/Macroeconomics, Survey methods, IT, etc."
-      ]
+      "courses": ["Statistics, Data mining, Econometrics, Micro/Macroeconomics, Survey methods, IT, etc."]
     }
   ],
   "publications": [
@@ -210,24 +187,12 @@
     {
       "name": "Advanced statistical skills",
       "level": "",
-      "keywords": [
-        "Parametric statistics",
-        "Non-parametric statistics",
-        "Process statistics"
-      ]
+      "keywords": ["Parametric statistics", "Non-parametric statistics", "Process statistics"]
     },
     {
       "name": "Programming Skills",
       "level": "",
-      "keywords": [
-        "R",
-        "Python",
-        "C/C++",
-        "SQL",
-        "Stata",
-        "LaTeX",
-        "Git"
-      ]
+      "keywords": ["R", "Python", "C/C++", "SQL", "Stata", "LaTeX", "Git"]
     }
   ],
   "languages": [
