@@ -23,6 +23,8 @@
     <link rel="canonical" href="{{ page_url }}">
     <link rel="alternate" hreflang="{{ lang }}" href="{{ page_url }}">
     <link rel="alternate" hreflang="{{ page.alt_lang }}" href="{{ alt_url }}">
+    {%- comment -%} English (/) is the default version for other languages. {%- endcomment -%}
+    <link rel="alternate" hreflang="x-default" href="{{ '/' | prepend: site.baseurl | prepend: site.url }}">
     <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
     {%- if site.serve_og_meta %}
       <meta property="og:type" content="website">
