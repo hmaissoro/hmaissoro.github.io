@@ -1,12 +1,18 @@
 <!doctype html>
 {%- comment -%}
-  Minimal one-page home. Self-contained: does not load Bootstrap or the al-folio scripts.
-  Content lives in _pages/about.md (front matter + bio), _bibliography/*.bib and _news/.
+  Minimal one-page home, in English (_pages/about.md, /) and French (_pages/about_fr.md, /fr/).
+  Self-contained: does not load Bootstrap or the al-folio scripts.
+  Page text lives in the front matter and body of those two pages; interface text in _data/i18n.yml,
+  picked by the page's `lang`. Also uses _bibliography/*.bib and _news/ (French text in each item's `fr` field).
   Styles: assets/css/home.css. Curve picture: assets/js/curves.js.
 {%- endcomment -%}
 {%- capture fullname -%}{{ site.first_name }} {{ site.last_name }}{%- endcapture -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
 {%- assign cv_url = page.cv_pdf | prepend: '/assets/pdf/' | relative_url -%}
-<html lang="{{ site.lang }}">
+{%- assign page_url = page.permalink | prepend: site.baseurl | prepend: site.url -%}
+{%- assign alt_url = page.alt_permalink | prepend: site.baseurl | prepend: site.url -%}
+<html lang="{{ lang }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,13 +20,17 @@
     <meta name="description" content="{{ page.role }}">
     <meta name="keywords" content="{{ site.keywords }}">
     <meta name="author" content="{{ fullname }}">
-    <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
+    <link rel="canonical" href="{{ page_url }}">
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ page_url }}">
+    <link rel="alternate" hreflang="{{ page.alt_lang }}" href="{{ alt_url }}">
+    {%- comment -%} English (/) is the default version for other languages. {%- endcomment -%}
+    <link rel="alternate" hreflang="x-default" href="{{ '/' | prepend: site.baseurl | prepend: site.url }}">
     <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
     {%- if site.serve_og_meta %}
       <meta property="og:type" content="website">
       <meta property="og:title" content="{{ fullname }}">
       <meta property="og:description" content="{{ page.role }}">
-      <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+      <meta property="og:url" content="{{ page_url }}">
       <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/{{ site.og_image }}">
     {%- endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,24 +41,39 @@
     >
     <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
   </head>
-  <body>
+  <body class="lang-{{ lang }}">
     <nav>
       <div class="wrap">
         <a class="me" href="#top">{{ fullname }}</a>
         <div class="nl">
-          <a href="#interests">Interests</a>
-          <a href="#publications">Publications</a>
-          <a href="#talks">Talks</a>
-          <a href="#software">Software</a>
-          <a href="#news">News</a>
-          <a href="{{ cv_url }}">CV</a>
+          <a href="#interests">{{ t.nav.interests }}</a>
+          <a href="#publications">{{ t.nav.publications }}</a>
+          <a href="#talks">{{ t.nav.talks }}</a>
+          <a href="#software">{{ t.nav.software }}</a>
+          <a href="#news">{{ t.nav.news }}</a>
+          <a href="{{ cv_url }}">{{ t.nav.cv }}</a>
+          <a
+            class="lang"
+            href="{{ page.alt_permalink | relative_url }}"
+            hreflang="{{ page.alt_lang }}"
+            lang="{{ page.alt_lang }}"
+            title="{{ t.switch_title }}"
+          >
+            {{- t.switch_label -}}
+          </a>
         </div>
       </div>
     </nav>
 
     <header class="wrap hero" id="top">
       <div class="pic">
-        <img class="photo" src="{{ page.photo | prepend: '/assets/img/' | relative_url }}" alt="Portrait of {{ fullname }}" width="400" height="400">
+        <img
+          class="photo"
+          src="{{ page.photo | prepend: '/assets/img/' | relative_url }}"
+          alt="{{ t.portrait_alt }} {{ fullname }}"
+          width="400"
+          height="400"
+        >
         <div class="loc">{{ page.location }}</div>
       </div>
       <div class="bio">
@@ -65,7 +90,7 @@
         </p>
         {{ content }}
         <div class="links">
-          <a href="{{ cv_url }}">CV</a>
+          <a href="{{ cv_url }}">{{ t.cv_link }}</a>
           {%- if site.github_username -%}
             <a href="https://github.com/{{ site.github_username }}">GitHub</a>
           {%- endif -%}
@@ -77,47 +102,51 @@
     </header>
 
     <div class="band">
-      <div class="fig"><svg id="curves" role="img" aria-label="Simulated daily solar production curves, rough around midday"></svg></div>
+      <div class="fig"><svg id="curves" role="img" aria-label="{{ t.picture_aria }}"></svg></div>
       <div class="wrap cap">
         <ul class="leg">
           <li>
             <svg viewBox="0 0 28 12">
               <path d="M1 8 L6 5 L10 9 L15 3 L20 7 L27 4" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
             </svg>
-            Simulated daily solar production, one curve per day
+            {{ t.legend.curves }}
           </li>
           <li>
             <svg viewBox="0 0 28 12" class="acc">
               <path d="M1 8 L6 5 L10 9 L15 3 L20 7 L27 4" fill="none" stroke="currentColor" stroke-width="1.6"/>
             </svg>
-            One curve followed closely
+            {{ t.legend.blue }}
           </li>
           <li>
             <svg viewBox="0 0 28 12" class="acc">
               <circle cx="14" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
             </svg>
-            What we actually observe: noisy points
+            {{ t.legend.points }}
           </li>
           <li>
             <svg viewBox="0 0 28 12">
               <path d="M1 7 L5 5 L8 8 L11 4 L14 7 L18 5 L22 8 L27 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity=".85"/>
             </svg>
-            Mean curve, to be estimated
+            {{ t.legend.mean }}
           </li>
           <li>
             <svg viewBox="0 0 28 12" class="acc">
               <rect x="1" y="0" width="26" height="12" fill="currentColor" fill-opacity=".12"/>
             </svg>
-            Around midday, passing clouds make curves rough
+            {{ t.legend.zone }}
           </li>
         </ul>
-        <p><strong>What this picture shows.</strong> {{ page.picture_text }}</p>
+        <p>
+          <strong>{{ t.picture_title }}</strong> {{ page.picture_text }}
+        </p>
       </div>
     </div>
 
     <main class="wrap">
       <section id="interests">
-        <div class="head"><h2>Interests</h2></div>
+        <div class="head">
+          <h2>{{ t.headings.interests }}</h2>
+        </div>
         <div class="grid2">
           {%- for it in page.interests %}
             <div class="topic">
@@ -129,21 +158,27 @@
       </section>
 
       <section id="publications">
-        <div class="head"><h2>Publications</h2></div>
+        <div class="head">
+          <h2>{{ t.headings.publications }}</h2>
+        </div>
         <div class="pubs">
           {% bibliography --file papers --template pub --group_by none --query @*[selected=true]* %}
         </div>
       </section>
 
       <section id="talks">
-        <div class="head"><h2>Talks and posters</h2></div>
+        <div class="head">
+          <h2>{{ t.headings.talks }}</h2>
+        </div>
         <div class="talks">
           {% bibliography --file presentations --template talk --group_by none %}
         </div>
       </section>
 
       <section id="software">
-        <div class="head"><h2>Software</h2></div>
+        <div class="head">
+          <h2>{{ t.headings.software }}</h2>
+        </div>
         <div class="grid2">
           {%- for sw in page.software %}
             <div class="sw">
@@ -159,13 +194,24 @@
       </section>
 
       <section id="news">
-        <div class="head"><h2>News</h2></div>
+        <div class="head">
+          <h2>{{ t.headings.news }}</h2>
+        </div>
         <ul class="news">
           {%- assign news = site.news | sort: 'date' | reverse -%}
           {%- for item in news limit: page.news_limit %}
+            {%- assign m = item.date | date: '%-m' | minus: 1 -%}
+            {%- if lang == 'fr' and item.fr -%}
+              {%- assign news_text = item.fr | markdownify -%}
+            {%- else -%}
+              {%- assign news_text = item.content -%}
+            {%- endif %}
             <li>
-              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
-              <div>{{ item.content | remove: '<p>' | remove: '</p>' | strip }}</div>
+              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">
+                {{- t.months[m] }}
+                {{ item.date | date: '%Y' -}}
+              </time>
+              <div>{{ news_text | remove: '<p>' | remove: '</p>' | strip }}</div>
             </li>
           {%- endfor %}
         </ul>
@@ -184,7 +230,8 @@
           {%- endif -%}
           {%- if site.linkedin_username %}
             · <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
-          {%- endif -%}
+          {%- endif %}
+          · <a href="{{ page.alt_permalink | relative_url }}" hreflang="{{ page.alt_lang }}" lang="{{ page.alt_lang }}">{{ t.switch_label }}</a>
         </span>
       </div>
     </footer>

@@ -2,6 +2,10 @@
 layout: home
 title: About
 permalink: /
+# French version: _pages/about_fr.md. Keep both pages in step when editing.
+lang: en
+alt_lang: fr
+alt_permalink: /fr/
 
 role: Data Scientist at Quadratic Finance · PhD in Applied Mathematics
 location: Greater Paris area, France
